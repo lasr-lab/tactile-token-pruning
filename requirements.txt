@@ -8,7 +8,7 @@ hydra-core==1.3.5
 wandb==0.28.0
 h5py==3.16.0
 matplotlib==3.11.1
-pillow==12.3.0
+pillow==13.0.0
 numpy==2.5.2
 tqdm==4.70.0
 pytest==9.1.1
