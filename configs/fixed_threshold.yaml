@@ -1,0 +1,12 @@
+defaults:
+  - test_task
+  - _self_
+
+calibration:
+  # Otsu-aligned budgets: [mean pruned patches, patches per frame/view].
+  otsu_anchors:
+    object_sitr: [151, 196]
+    pose_sitr: [162, 196]
+    abs_pose: [172, 196]
+    force_faf: [238, 300]
+    feeling_of_success: [143, 196]

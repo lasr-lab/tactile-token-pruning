@@ -1,0 +1,17 @@
+# Frozen nonzero betas from src/utils/otsu_beta/out/<task>/report.json.
+# Order: 99%, 95%, 90%, 50%, 20% pruned; the beta=0 Otsu anchor is omitted.
+models: [small, base, large]
+
+variants:
+  - method: otsu_beta
+    scorer: otsu_beta
+    checkpoint: tpp-pretrained/{task}_{model}_otsu_beta_mean_gray_beta{value}_seed{seed}
+    overrides: [tome=disabled, scorer.aggregation=mean_gray, "scorer.beta={value}"]
+    values: ${benchmark_suite.betas.${task.name}}
+
+betas:
+  object_sitr: [0.955357139930129, 0.7765957340598106, 0.553571417927742, -0.35185189545154577, -0.7420381605625154]
+  pose_sitr: [0.9531250018626451, 0.7499999850988387, 0.4531250298023225, -0.34180788695812225, -0.7011173665523528]
+  abs_pose: [0.9166666604578495, 0.5833332985639571, 0.16379305720329276, -0.43055553734302526, -0.7734375298023224]
+  force_faf: [0.9513274375349284, 0.7562500163912773, 0.51242233812809, -0.37096770107746124, -0.7481884062290192]
+  feeling_of_success: [0.9623655918985605, 0.8109756186604501, 0.6214285641908647, -0.31557382643222814, -0.7275862991809846]

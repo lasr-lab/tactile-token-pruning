@@ -1,0 +1,10 @@
+defaults:
+  - /optimizer@_global_.optimizer: pretrained
+  - _self_
+
+name: pretrain
+output_subdir: tpp-pretrained
+model_pretrained: true
+pretrained_normalization: true
+wandb_project: tpp-pretrained
+wandb_tags: [tactile, token-pruning, pretrained]

@@ -1,0 +1,24 @@
+defaults:
+  - task: ???
+  - scorer: ???
+  - paths: max_local
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+  - _self_
+
+# Offline retained-patch histograms: python -m src.eval.flops.histogram.
+seed: 42
+patch_size: 16
+# Null resolves to src/eval/flops/out/hist beside the running implementation.
+output_dir: null
+
+loader:
+  batch_size: 16
+  num_workers: 0
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false

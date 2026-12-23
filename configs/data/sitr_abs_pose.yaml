@@ -1,0 +1,6 @@
+defaults:
+  - sitr_pose
+  - _self_
+
+paired_frames: false
+in_chans: 3

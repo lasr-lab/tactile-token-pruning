@@ -1,0 +1,54 @@
+defaults:
+  - task: object_sitr
+  - scorer: dense
+  - tome: disabled
+  - paths: max_local
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+  - _self_
+
+# always provide a ckpt path
+checkpoint: ???
+seed: 42
+warmup_passes: 50 # once per configuration, before the first timed forward.
+repetitions: 12
+sample_limit: null # null uses all samples, any positive integer randomly draws subsamples.
+device: cuda:0
+batch_size: 1
+# because feeling of success dataset is huge, I have preprocessed it with
+# src/utils/feel_test_set_shards.py
+feel_testset_root: ${paths.project_root}/datasets/feel_testset_jetson_shards
+
+preprocessing:
+  value_range: [0, 255]
+  normalization: timm_pretrained
+
+model:
+  name: vit_tiny_patch16_224
+  # The strict checkpoint supplies weights; construction stays offline.
+  pretrained: false
+  pretrained_normalization: true
+  use_positional_embeddings: true
+  kwargs:
+    img_size: ${data.img_size}
+    in_chans: ${data.in_chans}
+    num_classes: ${task.output_dim}
+
+# for jetson benchmark, always enable staging
+staging:
+  enabled: false
+  scratch_root: ${oc.select:paths.staging_root,/tmp/tactile-token-pruning-benchmark}
+  source: maha688h@dataport1.hpc.tu-dresden.de
+  # jetson has too little storage to store all datasets, they live on HPC and get them via rsync
+  remote_dataset_root: /data/walrus/ws/maha688h-jetson-datasets/datasets
+  # same with the checkpoints, they live on HPC because of too little storage
+  remote_checkpoint_root: /data/walrus/ws/maha688h-jetson-output-mirror/outputs
+  rsync_path: /usr/bin/rsync
+  faf_chunk_size: 128
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false

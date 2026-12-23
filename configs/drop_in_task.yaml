@@ -1,0 +1,18 @@
+defaults:
+  - test_task
+  - override scorer: otsu
+  - _self_
+
+experiment_name: drop_in_${task.name}_${model.name}_${scorer.run_name}_seed${seed}
+experiment_root: ${paths.output_root}/drop-in/${drop_in_output_subdirs.${experiment.name}}
+
+drop_in_output_subdirs:
+  pretrain: pretrained
+  scratch: scratch
+
+dense_source:
+  experiment_dir: ${paths.archive_root}/${experiment.output_subdir}/${task.name}_${model.name}_dense_seed${seed}
+
+hydra:
+  run:
+    dir: ${experiment_root}/${experiment_name}/${now:%Y-%m-%d_%H-%M-%S}/test

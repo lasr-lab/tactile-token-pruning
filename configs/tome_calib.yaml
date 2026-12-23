@@ -1,0 +1,30 @@
+defaults:
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+  - _self_
+
+model:
+  name: vit_tiny_patch16_224
+seed: 42
+patch_size: 16
+num_threads: 1
+# Only the Otsu .metadata.json files are read, to obtain task geometry.
+# Null selects src/eval/flops/out/hist/.
+input_dir: null
+# Null saves src/utils/tome_calib/out/<model>__tome_r.json.
+output_path: null
+
+# Percent PRUNED, matching scripts/slurm/_profiles.sh. Shared by Random and Ruan.
+prune_percentages:
+  object_sitr: [99, 95, 90, 77.04081632653062, 50, 20]
+  pose_sitr: [99, 95, 90, 82.6530612244898, 50, 20]
+  abs_pose: [99, 95, 90, 87.75510204081633, 50, 20]
+  force_faf: [99, 95, 90, 79.33333333333333, 50, 20]
+  feeling_of_success: [99, 95, 90, 72.9591836734694, 50, 20]
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false

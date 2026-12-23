@@ -1,0 +1,4 @@
+defaults:
+  - benchmark
+  - benchmark_suite: default
+  - _self_

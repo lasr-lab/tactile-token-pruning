@@ -1,0 +1,7 @@
+# baseline scorer from Ruan et al. paper
+name: brightness_saturation
+prune_percentage: 50
+run_name: brightness_saturation_prune${scorer.prune_percentage}pct
+instance:
+  _target_: src.algorithm.scoring.BrightnessSaturationMasking
+  prune_percentage: ${..prune_percentage}

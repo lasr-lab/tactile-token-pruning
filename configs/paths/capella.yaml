@@ -1,0 +1,6 @@
+project_root: /data/cat/ws/maha688h-ttp
+dataset_root: /data/cat/ws/maha688h-ttp/datasets/sitr
+faf_dataset_root: /data/cat/ws/maha688h-ttp/datasets/faf
+feeling_of_success_dataset_root: /data/cat/ws/maha688h-ttp/datasets/feeling-of-success
+output_root: /data/cat/ws/maha688h-ttp/outputs
+archive_root: /data/cat/ws/maha688h-ttp/outputs

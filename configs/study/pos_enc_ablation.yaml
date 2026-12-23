@@ -1,0 +1,11 @@
+# @package _global_
+
+defaults:
+  - override /scorer: otsu
+  - override /tome: disabled
+  - _self_
+
+model:
+  use_positional_embeddings: false
+
+experiment_root: ${paths.output_root}/pos_enc_ablation/${experiment.name}

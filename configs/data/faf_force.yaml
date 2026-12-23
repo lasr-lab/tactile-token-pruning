@@ -1,0 +1,15 @@
+dataset_type: faf_force
+paired_frames: false
+in_chans: 3
+img_size: [240, 320]
+cache: false
+
+train:
+  split: TacForce_train_set.csv
+  sample_index_range: null
+validation:
+  split: TacForce_val_set.csv
+  sample_index_range: null
+test:
+  split: TacForce_test_set.csv
+  sample_index_range: null

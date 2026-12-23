@@ -1,0 +1,30 @@
+# Frozen presets from src/utils/tome_calib/out/*__tome_r.json.
+models: [small, base, large]
+
+variants:
+  - method: tome
+    scorer: dense
+    checkpoint: tome/pretrain/{task}_{model}_dense_tome_r{value}_seed{seed}
+    overrides: [tome=enabled, "tome.r={value}"]
+    values: ${benchmark_suite.tome_r.${model.name}.${task.name}}
+
+# Sorted unique r values for each model/task; merged budgets run only once.
+tome_r:
+  vit_small_patch16_224:
+    object_sitr: [6, 16, 37, 98]
+    pose_sitr: [6, 16, 52, 98]
+    abs_pose: [6, 16, 92, 98]
+    force_faf: [10, 25, 68, 150]
+    feeling_of_success: [6, 16, 31, 98]
+  vit_base_patch16_224:
+    object_sitr: [6, 16, 36, 98]
+    pose_sitr: [6, 16, 50, 98]
+    abs_pose: [6, 16, 86, 98]
+    force_faf: [10, 25, 64, 150]
+    feeling_of_success: [6, 16, 31, 98]
+  vit_large_patch16_224:
+    object_sitr: [3, 8, 18, 42, 98]
+    pose_sitr: [3, 8, 23, 42, 98]
+    abs_pose: [3, 8, 34, 42, 98]
+    force_faf: [5, 12, 30, 67, 150]
+    feeling_of_success: [3, 8, 15, 42, 98]

@@ -1,0 +1,11 @@
+defaults:
+  - /data@_global_.data: sitr_object
+  - _self_
+
+name: object_sitr
+task_type: classification
+output_dim: 20
+criterion:
+  _target_: torch.nn.CrossEntropyLoss
+checkpoint_monitor: accuracy
+checkpoint_mode: max

@@ -1,0 +1,5 @@
+# AnyTouch linear-probe protocol:
+# https://github.com/GeWu-Lab/AnyTouch/blob/main/run_probe_Feel.sh
+name: AdamW
+lr: 0.001
+weight_decay: 0.05

@@ -1,0 +1,11 @@
+models: [small, base, large]
+
+variants:
+  - method: dense
+    scorer: dense
+    checkpoint: tpp-pretrained/{task}_{model}_dense_seed{seed}
+    overrides: [tome=disabled]
+  - method: otsu
+    scorer: otsu
+    checkpoint: tpp-pretrained/{task}_{model}_otsu_mean_gray_seed{seed}
+    overrides: [tome=disabled, scorer.aggregation=mean_gray]

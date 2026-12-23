@@ -1,0 +1,25 @@
+dataset_type: feeling_of_success
+split_file: split_3.npy
+# Training-only undersampling; validation and test retain their natural balance.
+balanced: false
+cache: false
+augmentations:
+  enabled: false
+  random_crop:
+    enabled: true
+    resize_size: [256, 256]
+  horizontal_flip_probability: 0.5
+  vertical_flip_probability: 0.0
+paired_frames: false
+in_chans: 3
+img_size: [224, 224]
+
+train:
+  split: train
+  sample_index_range: null
+validation:
+  split: validation
+  sample_index_range: null
+test:
+  split: test
+  sample_index_range: null

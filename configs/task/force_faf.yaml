@@ -1,0 +1,11 @@
+defaults:
+  - /data@_global_.data: faf_force
+  - _self_
+
+name: force_faf
+task_type: force
+output_dim: 3
+criterion:
+  _target_: torch.nn.L1Loss
+checkpoint_monitor: rmse
+checkpoint_mode: min

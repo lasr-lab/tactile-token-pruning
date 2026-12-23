@@ -1,0 +1,11 @@
+# @package _global_
+
+defaults:
+  - override /scorer: dense
+  - override /tome: enabled
+  - _self_
+
+model:
+  name: vit_tiny_patch16_224
+
+experiment_root: ${paths.output_root}/tome/${experiment.name}

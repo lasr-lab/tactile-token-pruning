@@ -1,0 +1,6 @@
+project_root: /home/max/TactileTokenPruning
+dataset_root: /home/max/benchmarking_staging/direct-sitr
+faf_dataset_root: /home/max/benchmarking_staging/direct-faf
+output_root: /home/max/benchmarking_results
+archive_root: /home/max/benchmarking_results
+staging_root: /home/max/benchmarking_staging

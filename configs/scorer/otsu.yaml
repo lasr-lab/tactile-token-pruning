@@ -1,0 +1,7 @@
+# TTP
+name: otsu
+aggregation: mean_gray
+run_name: otsu_${scorer.aggregation}
+instance:
+  _target_: src.algorithm.scoring.Otsu
+  aggregation: ${..aggregation}

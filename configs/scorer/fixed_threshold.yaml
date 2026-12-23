@@ -1,0 +1,9 @@
+# fixed threshold baseline, !!every!! image is pruned with the same scalar threshold
+name: fixed_threshold
+aggregation: mean_gray
+threshold: 5.0
+run_name: fixed_threshold_${scorer.aggregation}_threshold${scorer.threshold}
+instance:
+  _target_: src.algorithm.scoring.FixedThreshold
+  aggregation: ${..aggregation}
+  threshold: ${..threshold}

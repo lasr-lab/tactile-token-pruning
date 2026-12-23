@@ -1,0 +1,71 @@
+defaults:
+  - task: object_sitr
+  - scorer: fixed_threshold
+  - tome: disabled
+  - paths: max_local
+  - wandb: max
+  - _self_
+  - experiment: pretrain
+
+experiment_name: ${task.name}_${model.name}_${scorer.run_name}${tome.run_suffix}_seed${seed}
+experiment_root: ${paths.output_root}/${experiment.output_subdir}
+seed: 42
+
+data:
+  cache: true
+
+reproducibility:
+  deterministic: true
+
+preprocessing:
+  value_range: [0, 255]
+  normalization: timm_pretrained
+
+loader:
+  batch_size: 64
+  num_workers: 14
+  pin_memory: true
+  persistent_workers: true
+  drop_last: false
+
+model:
+  name: vit_tiny_patch16_224
+  # Load source pretrained weights only for fresh training construction.
+  pretrained: ${experiment.model_pretrained}
+  # Checkpoint-only consumers keep this true without downloading weights.
+  pretrained_normalization: ${experiment.pretrained_normalization}
+  use_positional_embeddings: true
+  kwargs:
+    img_size: ${data.img_size}
+    in_chans: ${data.in_chans}
+    num_classes: ${task.output_dim}
+
+lr_scheduler:
+  _target_: src.schedulers.linear_warmup_cosine_annealing_lr
+  _partial_: true
+  warmup_epochs: 5
+  max_epochs: ${trainer.max_epochs}
+  start_factor: 0.02
+  eta_min: 0.0
+
+trainer:
+  accelerator: auto
+  strategy: auto
+  devices: 1
+  precision: 32-true
+  max_epochs: 50
+  max_steps: null
+  grad_accum_steps: 1
+  validation_frequency: 1
+  use_distributed_sampler: true
+
+checkpoint:
+  dir: ${hydra:runtime.output_dir}/checkpoints
+  monitor: ${task.checkpoint_monitor}
+  mode: ${task.checkpoint_mode}
+
+hydra:
+  run:
+    dir: ${experiment_root}/${experiment_name}/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    chdir: false

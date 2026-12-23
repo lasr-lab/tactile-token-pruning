@@ -1,0 +1,9 @@
+# Otsu-relative retained-patch budget: zero is ordinary TTP.
+name: otsu_beta
+aggregation: mean_gray
+beta: 0.0
+run_name: otsu_beta_${scorer.aggregation}_beta${scorer.beta}
+instance:
+  _target_: src.algorithm.scoring.OtsuBeta
+  aggregation: ${..aggregation}
+  beta: ${..beta}

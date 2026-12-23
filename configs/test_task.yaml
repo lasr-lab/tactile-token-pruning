@@ -1,0 +1,55 @@
+defaults:
+  - task: object_sitr
+  - scorer: fixed_threshold
+  - tome: disabled
+  - paths: max_local
+  - wandb: max
+  - _self_
+  - experiment: pretrain
+
+evaluation_split: test
+experiment_name: ${evaluation_split}_${task.name}_${model.name}_${scorer.run_name}${tome.run_suffix}_seed${seed}
+experiment_root: ${paths.output_root}/${experiment.output_subdir}
+seed: 42
+
+reproducibility:
+  deterministic: true
+
+preprocessing:
+  value_range: [0, 255]
+  normalization: timm_pretrained
+
+loader:
+  batch_size: 64
+  num_workers: 14
+  pin_memory: true
+  persistent_workers: true
+  drop_last: false
+
+model:
+  name: vit_tiny_patch16_224
+  # we load the model from disk
+  pretrained: false
+  pretrained_normalization: ${experiment.pretrained_normalization}
+  use_positional_embeddings: true
+  kwargs:
+    img_size: ${data.img_size}
+    in_chans: ${data.in_chans}
+    num_classes: ${task.output_dim}
+
+trainer:
+  accelerator: auto
+  strategy: auto
+  devices: 1
+  precision: 32-true
+  use_distributed_sampler: true
+
+checkpoint:
+  dir: ???
+  name: best.ckpt
+
+hydra:
+  run:
+    dir: ${experiment_root}/evaluation/${experiment_name}/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    chdir: false

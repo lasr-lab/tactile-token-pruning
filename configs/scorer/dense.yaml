@@ -1,0 +1,5 @@
+# with this "scorer", we do not prune anything, all patches are kept (dense)
+name: dense
+run_name: dense
+instance:
+  _target_: src.algorithm.scoring.KeepAll

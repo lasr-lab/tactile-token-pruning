@@ -1,0 +1,7 @@
+# random pruning baseline, prune a fixed percentage of tokens.
+name: random
+prune_percentage: 50
+run_name: random_prune${scorer.prune_percentage}pct
+instance:
+  _target_: src.algorithm.scoring.Random
+  prune_percentage: ${..prune_percentage}

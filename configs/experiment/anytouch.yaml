@@ -1,0 +1,35 @@
+# @package _global_
+
+defaults:
+  - /optimizer@_global_.optimizer: anytouch
+  - _self_
+
+experiment:
+  name: anytouch
+  output_subdir: rep_learn/anytouch
+  model_pretrained: true
+  pretrained_normalization: true
+  wandb_project: anytouch
+  wandb_tags: [tactile, token-pruning, anytouch, linear-probe]
+  wandb_notes: AnyTouch universal-token linear probing with tactile token pruning
+
+model:
+  name: anytouch_vit_large_patch14_224
+  linear_probe: true
+  separate_pose_frames: true
+  checkpoint_path: ${paths.project_root}/checkpoints/checkpoint.pth
+  # Static universal sensor tokens; per-sample sensor routing is out of scope.
+  sensor_index: -1
+  kwargs:
+    img_size: [224, 224]
+    in_chans: 3
+
+# Optimizer and schedule follow the AnyTouch linear-probe protocol:
+# https://github.com/GeWu-Lab/AnyTouch/blob/main/run_probe_Feel.sh
+lr_scheduler:
+  _target_: src.schedulers.linear_warmup_cosine_annealing_lr
+  _partial_: true
+  warmup_epochs: 0
+  max_epochs: 50
+  start_factor: 0.02
+  eta_min: 0.0

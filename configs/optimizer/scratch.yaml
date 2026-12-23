@@ -1,0 +1,4 @@
+# not used; deprecated
+name: AdamW
+lr: 0.0001
+weight_decay: 0.05

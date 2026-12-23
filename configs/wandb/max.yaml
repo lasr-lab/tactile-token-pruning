@@ -1,0 +1,8 @@
+enabled: true
+mode: online
+project: ${experiment.wandb_project}
+name: ${experiment_name}
+entity: mhaufe-tu-dresden
+save_dir: ${hydra:runtime.output_dir}
+tags: ${experiment.wandb_tags}
+group: ${task.name}

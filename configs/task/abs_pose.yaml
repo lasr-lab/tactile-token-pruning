@@ -1,0 +1,11 @@
+defaults:
+  - /data@_global_.data: sitr_abs_pose
+  - _self_
+
+name: abs_pose
+task_type: pose
+output_dim: 3
+criterion:
+  _target_: torch.nn.MSELoss
+checkpoint_monitor: rmse
+checkpoint_mode: min

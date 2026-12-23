@@ -1,0 +1,13 @@
+# deprecated, use the otsu_beta scorer instead.
+# The idea is the same, but with the other biased TTP scorer, the retained token distributions (roughly) keep their shape and just shift.
+# This scorer leads to weird token distributions.
+#
+# TTP, biased, takes TTPs threshold and amplifies/attenuates it with alpha
+name: biased_otsu
+aggregation: mean_gray
+alpha: 1.0
+run_name: biased_otsu_${scorer.aggregation}_alpha${scorer.alpha}
+instance:
+  _target_: src.algorithm.scoring.BiasedOtsu
+  aggregation: ${..aggregation}
+  alpha: ${..alpha}

@@ -1,0 +1,12 @@
+# Deprecated; relative pose, e.g. displacement prediction. Not used in favor of abs_pose
+defaults:
+  - /data@_global_.data: sitr_pose
+  - _self_
+
+name: pose_sitr
+task_type: pose
+output_dim: 3
+criterion:
+  _target_: torch.nn.MSELoss
+checkpoint_monitor: rmse
+checkpoint_mode: min

@@ -1,0 +1,25 @@
+defaults:
+  - task: ???
+  - scorer: ???
+  - paths: max_local
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+  - _self_
+
+# Complete CPU forward FLOPs from a saved histogram; no datasets or weights.
+seed: 42
+patch_size: 16
+num_threads: 1
+model:
+  name: vit_tiny_patch16_224
+# Null selects the matching histogram under src/eval/flops/out/hist/.
+input_path: null
+# Null saves the FLOPs artifact under src/eval/flops/out/flops/.
+output_dir: null
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false

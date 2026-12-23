@@ -1,0 +1,17 @@
+dataset_subdir: pose_estimation
+sensor_ids: [0, 1, 2, 3]
+location_dims: 3
+paired_frames: true
+in_chans: 6
+img_size: [224, 224]
+cache: false
+
+train:
+  split: train_set
+  sample_index_range: [0, 600]
+validation:
+  split: train_set
+  sample_index_range: [600, 800]
+test:
+  split: val_set
+  sample_index_range: null

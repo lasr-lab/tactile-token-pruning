@@ -1,0 +1,11 @@
+# not used; deprecated
+defaults:
+  - /optimizer@_global_.optimizer: scratch
+  - _self_
+
+name: scratch
+output_subdir: no-pretrain
+model_pretrained: false
+pretrained_normalization: true
+wandb_project: scratch
+wandb_tags: [tactile, token-pruning, no-pretrain]

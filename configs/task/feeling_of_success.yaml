@@ -1,0 +1,12 @@
+defaults:
+  - /data@_global_.data: feeling_of_success
+  - _self_
+
+name: feeling_of_success
+task_type: classification
+output_dim: 2
+criterion:
+  _target_: torch.nn.CrossEntropyLoss
+macro_f1: true
+checkpoint_monitor: accuracy
+checkpoint_mode: max
